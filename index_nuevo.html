@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Sentia Consultores</title>
+    <meta name="description"
+        content="Planifique, implemente y mantenga el cumplimiento normativo con confianza. Estrategias claras para cumplir y crecer de manera sostenible.">
+    <link rel="icon" href="favicon.svg">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins, Inter -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            /* Colores principales */
+            --color-azul: #1E3A8A;
+            --color-verde: #10B981;
+            --color-gris-oscuro: #111827;
+            --color-gris-claro: #F5F5F5;
+            --color-blanco: #FFFFFF;
+
+            /* Acentos */
+            --color-azul-brillante: #2563EB;
+            --color-verde-claro: #34D399;
+
+            /* Gradientes */
+            --gradiente-principal: linear-gradient(135deg, #1E3A8A, #10B981);
+            --gradiente-secundario: linear-gradient(90deg, #2563EB, #34D399);
+            --gradiente-oscuro: linear-gradient(135deg, #111827, #1E3A8A);
+
+            /* Sombras y efectos */
+            --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --sombra-fuerte: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+            /* Glassmorphism (para navbar, cards) */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.3);
+            --glass-blur: blur(10px);
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--color-gris-claro);
+            color: var(--color-gris-oscuro);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', Arial, sans-serif;
+            font-weight: 900;
+        }
+
+        .navbar-glass {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .btn-verde {
+            background: var(--color-verde);
+            color: var(--color-blanco);
+            font-family: 'Poppins', Arial, sans-serif;
+            font-weight: 700;
+            border-radius: 2rem;
+            padding: 0.7em 2em;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .btn-verde:hover {
+            background: var(--color-verde-claro);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-fuerte);
+            color: var(--color-blanco);
+        }
+
+        .btn-azul {
+            background: transparent;
+            color: var(--color-azul);
+            border: 2px solid var(--color-azul);
+            font-family: 'Poppins', Arial, sans-serif;
+            font-weight: 700;
+            border-radius: 2rem;
+            padding: 0.7em 2em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-azul:hover {
+            background: var(--color-azul);
+            color: var(--color-blanco);
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .hero-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradiente-principal);
+            color: var(--color-blanco);
+        }
+
+        .hero-content {
+            padding: 3rem 2rem;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-family: 'Inter', Arial, sans-serif;
+            opacity: 0.9;
+        }
+
+        .hero-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+        }
+
+        .mockup-3d {
+            width: 280px;
+            height: 280px;
+            background: var(--glass-bg);
+            border-radius: 24px;
+            box-shadow: var(--sombra-fuerte);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--color-azul);
+            backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 24px;
+            box-shadow: var(--sombra-suave);
+            border: var(--glass-border);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .service-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-icon-wrapper:hover {
+            transform: scale(1.1);
+        }
+
+        .service-icon-verde {
+            background: var(--gradiente-secundario);
+            color: var(--color-blanco);
+        }
+
+        .service-icon-azul {
+            background: var(--color-azul);
+            color: var(--color-blanco);
+        }
+
+        .service-icon-azul-brillante {
+            background: var(--color-azul-brillante);
+            color: var(--color-blanco);
+        }
+
+        .service-icon-verde-claro {
+            background: var(--color-verde-claro);
+            color: var(--color-gris-oscuro);
+        }
+
+        /* Estilos adicionales para metodología */
+        .metodologia-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .metodologia-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .metodologia-fase-1 {
+            background: var(--color-verde);
+        }
+
+        .metodologia-fase-2 {
+            background: var(--color-azul);
+        }
+
+        .metodologia-fase-3 {
+            background: var(--gradiente-secundario);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-glass py-3 fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="img/logo.png" alt="Lex Sentia Consultores" style="height: 40px; margin-right: 10px;">
+                <strong
+                    style="font-family: 'Poppins', Arial, sans-serif; font-weight: 900; color: var(--azul-profundo);">
+                    Lex Sentia
+                </strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#metodologia">Metodología</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#casos-exito">Casos de Éxito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <a href="#contacto" class="btn btn-verde ms-lg-3">Contáctanos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Planifique, implemente y mantenga el cumplimiento normativo con confianza
+                    </h1>
+                    <p class="hero-subtitle">Estrategias claras para cumplir y crecer de manera sostenible.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#contacto" class="btn btn-verde">Solicite una asesoría</a>
+                        <a href="#servicios" class="btn btn-azul">Ver soluciones</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-img d-flex justify-content-center">
+                    <div class="mockup-3d">
+                        <div class="text-center">
+                            <i class="bi bi-lightbulb" style="font-size:3rem;color:var(--azul-profundo);"></i>
+                            <div style="font-size:2rem;margin-top:0.5rem;">
+                                <i class="bi bi-balance-scale" style="color:var(--verde-esmeralda);"></i>
+                                <i class="bi bi-check-circle"
+                                    style="color:var(--amarillo-caldo);margin-left:0.5rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivo, Misión y Visión -->
+    <section id="nosotros" class="py-5 bg-white">
+        <div class="container fade-in">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <div class="text-center mb-4 mb-lg-0">
+                        <!-- Ilustración SVG inspirada en la imagen -->
+                        <div class="illustration-container"
+                            style="position: relative; max-width: 400px; margin: 0 auto;">
+                            <svg viewBox="0 0 400 300" style="width: 100%; height: auto;">
+                                <!-- Elementos decorativos verdes -->
+                                <path d="M50 200 Q 70 180 90 200 Q 110 220 130 200 Q 150 180 170 200" fill="none"
+                                    stroke="var(--verde-esmeralda)" stroke-width="3" opacity="0.7" />
+                                <path d="M40 220 Q 55 205 70 220 Q 85 235 100 220 Q 115 205 130 220" fill="none"
+                                    stroke="var(--verde-esmeralda)" stroke-width="2" opacity="0.5" />
+
+                                <!-- Documentos en el fondo -->
+                                <rect x="200" y="50" width="120" height="90" rx="8" fill="#f8f9fa" stroke="#e9ecef"
+                                    stroke-width="2" />
+                                <rect x="210" y="30" width="120" height="90" rx="8" fill="#ffffff" stroke="#e9ecef"
+                                    stroke-width="2" />
+                                <rect x="220" y="10" width="120" height="90" rx="8" fill="#ffffff" stroke="#dee2e6"
+                                    stroke-width="2" />
+
+                                <!-- Líneas de texto en documentos -->
+                                <line x1="230" y1="25" x2="320" y2="25" stroke="#dee2e6" stroke-width="2" />
+                                <line x1="230" y1="35" x2="310" y2="35" stroke="#dee2e6" stroke-width="2" />
+                                <line x1="230" y1="45" x2="325" y2="45" stroke="#dee2e6" stroke-width="2" />
+
+                                <!-- Figura humana -->
+                                <circle cx="120" cy="80" r="25" fill="#ffffff" stroke="var(--negro-grafito)"
+                                    stroke-width="3" />
+                                <path d="M120 105 L120 180" stroke="var(--negro-grafito)" stroke-width="3" />
+                                <path d="M120 130 L90 160" stroke="var(--negro-grafito)" stroke-width="3" />
+                                <path d="M120 130 L150 160" stroke="var(--negro-grafito)" stroke-width="3" />
+                                <path d="M120 180 L100 220" stroke="var(--negro-grafito)" stroke-width="3" />
+                                <path d="M120 180 L140 220" stroke="var(--negro-grafito)" stroke-width="3" />
+
+                                <!-- Cabello -->
+                                <path d="M95 75 Q105 65 120 70 Q135 65 145 75" fill="var(--negro-grafito)" />
+
+                                <!-- Brazo apuntando -->
+                                <line x1="150" y1="160" x2="190" y2="140" stroke="var(--negro-grafito)"
+                                    stroke-width="3" />
+
+                                <!-- Elementos rojos decorativos -->
+                                <path d="M300 180 L310 200 L320 185 L330 205 L340 190" fill="none"
+                                    stroke="var(--azul-profundo)" stroke-width="3" opacity="0.7" />
+
+                                <!-- Icono de verificación -->
+                                <circle cx="350" cy="120" r="15" fill="var(--verde-esmeralda)" />
+                                <path d="M345 120 L350 125 L355 115" fill="none" stroke="white" stroke-width="3" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ps-lg-4">
+                        <!-- Objetivo -->
+                        <div class="mb-5">
+                            <h3
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 900; margin-bottom: 1.5rem;">
+                                <i class="bi bi-target me-3" style="color: var(--color-verde);"></i>Objetivo
+                            </h3>
+                            <p class="lead" style="text-align: justify; line-height: 1.7;">
+                                Ayudamos a gobiernos, reguladores y empresas a dejar de reaccionar ante la ley, y
+                                comenzar a planear y obtener valor desde el cumplimiento normativo y legalidad
+                                inteligente.
+                            </p>
+                        </div>
+
+                        <!-- Misión -->
+                        <div class="mb-5">
+                            <h3
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 900; margin-bottom: 1.5rem;">
+                                <i class="bi bi-compass me-3" style="color: var(--azul-claro);"></i>Misión
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.7;">
+                                Diseñar, implementar y fortalecer estructuras de cumplimiento legal que protejan
+                                penalmente a las organizaciones públicas y privadas, prevengan riesgos institucionales y
+                                legitimen sus decisiones ante autoridades, socios y sociedad, mediante soluciones
+                                personalizadas, éticas, trazables y sostenibles.
+                            </p>
+                        </div>
+
+                        <!-- Visión -->
+                        <div>
+                            <h3
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 900; margin-bottom: 1.5rem;">
+                                <i class="bi bi-eye me-3" style="color: var(--verde-agua);"></i>Visión
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.7;">
+                                Ser la firma líder en compliance penal reconocida para transformar riesgos penales en
+                                confianza institucional, para anticipar conflictos y diseñar sistemas que legitimen el
+                                actuar ético de gobiernos, empresas y actores de los sistemas normativos con
+                                herramientas tecnológicas y digitales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-5" style="background: var(--gris-claro);">
+        <div class="container fade-in">
+            <h2 class="text-center mb-4"
+                style="color: var(--color-azul); font-family: 'Poppins', Arial, sans-serif; font-weight: 900;">Nuestros
+                Servicios</h2>
+            <div class="row g-4 justify-content-center">
+                <!-- Primera fila -->
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-verde">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h5 class="card-title">Compliance Estratégico</h5>
+                        <p class="card-text small text-muted">(diagnóstico, defensa, evidencia, protocolos)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-azul-brillante">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h5 class="card-title">Visitas de Verificación</h5>
+                        <p class="card-text small text-muted">(preparación, simulacros, protocolos enfocados a los entes
+                            gubernamentales reguladores de sus sectores de cumplimiento)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-verde-claro">
+                            <i class="bi bi-download"></i>
+                        </div>
+                        <h5 class="card-title">Compliance Digitalizado y Automatización</h5>
+                        <p class="card-text small text-muted">(IA, RPA, dashboards, trazabilidad)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segunda fila -->
+            <div class="row g-4 justify-content-center mt-3">
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-verde">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+                        <h5 class="card-title">Capacitación y formación ejecutiva</h5>
+                        <p class="card-text small text-muted">(programas sectoriales, certificaciones)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-azul">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h5 class="card-title">Servicios especializados por sector</h5>
+                        <p class="card-text small text-muted">(energía, financiero, salud, tecnológico)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card glass border-0 h-100 text-center p-4">
+                        <div class="service-icon-wrapper service-icon-azul-brillante">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                        <h5 class="card-title">I+D+i</h5>
+                        <p class="card-text small text-muted">(análisis específicos, casos, evidencia científica y
+                            técnica, soluciones tecnológicas)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología: Casos de Éxito en Compliance Penal -->
+    <section id="metodologia" class="py-5 bg-white">
+        <div class="container fade-in">
+            <div class="text-center mb-5">
+                <h2 style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 900;">
+                    Casos de éxito en la cronología estratégica del hecho legal en Compliance Penal
+                </h2>
+                <p class="lead text-muted">Nuestra metodología probada en 3 fases estratégicas</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Fase Ex-ante -->
+                <div class="col-lg-4">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--verde-esmeralda), var(--verde-agua));">
+                                <i class="bi bi-shield-check" style="font-size: 2rem; color: white;"></i>
+                            </div>
+                            <h4
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 700;">
+                                Fase Ex-ante
+                            </h4>
+                            <p class="text-muted small">(Prevención y Blindaje Estratégico)</p>
+                        </div>
+
+                        <p class="mb-3"><strong>Propósito:</strong> Anticipar y evitar que ocurra el hecho delictivo.
+                        </p>
+
+                        <h6 style="color: var(--azul-profundo);">Ejes de acción:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Identificación de riesgos penales conforme al artículo 11 Bis del Código
+                                Penal Federal</li>
+                            <li class="mb-2">• Implementación de protocolos internos de actuación: manuales, controles y
+                                flujos de decisión</li>
+                            <li class="mb-2">• Automatización de evidencia del cumplimiento (bitácoras, trazabilidad,
+                                sistemas de verificación)</li>
+                            <li class="mb-2">• Capacitación de directivos y áreas sensibles (comercial, legal y
+                                operaciones)</li>
+                            <li class="mb-2">• Simulaciones de visitas y respuesta ante autoridades (SENER, CNE, ASEA,
+                                STPS, SEMARNAT, FGR)</li>
+                        </ul>
+
+                        <div class="mt-3 p-3 rounded"
+                            style="background: rgba(5, 150, 105, 0.1); border-left: 4px solid var(--verde-esmeralda);">
+                            <p class="mb-0 font-italic text-center"
+                                style="color: var(--verde-esmeralda); font-weight: 600;">
+                                "El mejor ilícito es el que no sucede."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase Presente -->
+                <div class="col-lg-4">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--azul-profundo), var(--azul-claro));">
+                                <i class="bi bi-exclamation-triangle" style="font-size: 2rem; color: white;"></i>
+                            </div>
+                            <h4
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 700;">
+                                Fase Presente
+                            </h4>
+                            <p class="text-muted small">(Delimitación del Hecho y Conducta Típica)</p>
+                        </div>
+
+                        <p class="mb-3"><strong>Propósito:</strong> Controlar, documentar y responder frente a un evento
+                            actual, con enfoque de minimización del impacto.</p>
+
+                        <h6 style="color: var(--azul-profundo);">Ejes de acción:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Activación de protocolos inmediatos de contención y reporte interno</li>
+                            <li class="mb-2">• Designación de representantes y defensoría corporativa</li>
+                            <li class="mb-2">• Registro preciso y seguro de evidencia (videos, declaraciones,
+                                decisiones, trazabilidad)</li>
+                            <li class="mb-2">• Análisis de tipologías: ¿existe adecuación típica penal o es un
+                                incumplimiento administrativo?</li>
+                        </ul>
+
+                        <div class="mt-3 p-3 rounded"
+                            style="background: rgba(30, 58, 138, 0.1); border-left: 4px solid var(--azul-profundo);">
+                            <p class="mb-0 font-italic text-center"
+                                style="color: var(--azul-profundo); font-weight: 600;">
+                                "Lo que se haga en las primeras 24 horas define el destino penal de la organización."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase Ex Post -->
+                <div class="col-lg-4">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--amarillo-caldo), #F59E0B);">
+                                <i class="bi bi-arrow-clockwise"
+                                    style="font-size: 2rem; color: var(--negro-grafito);"></i>
+                            </div>
+                            <h4
+                                style="color: var(--azul-profundo); font-family: 'Poppins', Arial, sans-serif; font-weight: 700;">
+                                Fase Ex Post
+                            </h4>
+                            <p class="text-muted small">(Defensa, Reparación y Mejora Continua)</p>
+                        </div>
+
+                        <p class="mb-3"><strong>Propósito:</strong> Defender la reputación institucional/organizacional
+                            y prevenir reincidencias.</p>
+
+                        <h6 style="color: var(--azul-profundo);">Ejes de acción:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">• Estrategia jurídica defensiva con sustento documental y organizacional
+                            </li>
+                            <li class="mb-2">• Reconstrucción de cadena de decisiones y debida diligencia</li>
+                            <li class="mb-2">• Reparación integral, si aplica: económica, organizacional o institucional
+                            </li>
+                            <li class="mb-2">• Auditoría forense y rediseño de procesos críticos</li>
+                        </ul>
+
+                        <div class="mt-3 p-3 rounded"
+                            style="background: rgba(250, 204, 21, 0.1); border-left: 4px solid var(--amarillo-caldo);">
+                            <p class="mb-0 font-italic text-center" style="color: #D97706; font-weight: 600;">
+                                "Un hecho no controlado no debe destruir la credibilidad organizacional si hay
+                                Compliance Penal sólido."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historias de Éxito -->
+    <section id="casos-exito" class="py-5 bg-white">
+        <div class="container fade-in">
+            <div class="text-center mb-5">
+                <h2 style="color: var(--color-azul); font-family: 'Poppins', Arial, sans-serif; font-weight: 900;">
+                    Historias de Éxito
+                </h2>
+                <p class="lead text-muted">Casos reales donde nuestra metodología ha marcado la diferencia</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Caso 1 -->
+                <div class="col-lg-6 col-xl-3">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 60px; height: 60px; background: var(--color-verde); color: white;">
+                                <i class="bi bi-search" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <h5 style="color: var(--color-azul); font-weight: 700;">
+                                "La Inspección Inesperada"
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong>Empresa:</strong> Comercializadora de hidrocarburos</p>
+                            <p class="mb-2"><strong>Problema:</strong> Visita sorpresa de la CNE sin sistema de control
+                                de evidencia</p>
+                            <p class="mb-2"><strong>Impacto:</strong> Riesgo de clausura inmediata, pérdida de contratos
+                                millonarios</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong style="color: var(--color-verde);">Solución:</strong> Implementación
+                                de EviTrack® con captación móvil + respaldo cloud automático</p>
+                            <p class="mb-2"><strong style="color: var(--color-azul);">Resultado:</strong> Se evitó multa
+                                de $7.2 millones de pesos</p>
+                        </div>
+
+                        <div class="mt-auto p-3 rounded"
+                            style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--color-verde);">
+                            <p class="mb-0 font-italic text-center"
+                                style="color: var(--color-verde); font-weight: 600;">
+                                💬 "Por un clic, salvamos la planta… y nuestras cabezas."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="col-lg-6 col-xl-3">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 60px; height: 60px; background: var(--color-azul); color: white;">
+                                <i class="bi bi-person-check" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <h5 style="color: var(--color-azul); font-weight: 700;">
+                                "El ejecutivo acusado"
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong>Empresa:</strong> Operador logístico energético</p>
+                            <p class="mb-2"><strong>Problema:</strong> Señalamiento penal contra directivo por
+                                "negligencia en permisos"</p>
+                            <p class="mb-2"><strong>Impacto:</strong> Daño reputacional, miedo de ir a prisión, fuga de
+                                socios</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong style="color: var(--color-verde);">Solución:</strong> Uso de
+                                LexBotAI™ para sustentar cada decisión con trazabilidad legal</p>
+                            <p class="mb-2"><strong style="color: var(--color-azul);">Resultado:</strong> Exoneración
+                                por existencia de debida diligencia documentada</p>
+                        </div>
+
+                        <div class="mt-auto p-3 rounded"
+                            style="background: rgba(30, 58, 138, 0.1); border-left: 4px solid var(--color-azul);">
+                            <p class="mb-0 font-italic text-center" style="color: var(--color-azul); font-weight: 600;">
+                                💬 "Nunca más quedamos solos ante una acusación."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="col-lg-6 col-xl-3">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 60px; height: 60px; background: var(--color-azul-brillante); color: white;">
+                                <i class="bi bi-building" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <h5 style="color: var(--color-azul); font-weight: 700;">
+                                "El error silencioso que costó caro"
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong>Empresa:</strong> Generadora eléctrica con múltiples filiales</p>
+                            <p class="mb-2"><strong>Problema:</strong> No se actualizó una obligación legal en un solo
+                                centro</p>
+                            <p class="mb-2"><strong>Impacto:</strong> Sanción global por omisión en una unidad menor</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong style="color: var(--color-verde);">Solución:</strong> Plataforma
+                                SentinelaSOA™ para monitoreo predictivo multisitio</p>
+                            <p class="mb-2"><strong style="color: var(--color-azul);">Resultado:</strong> Disminución de
+                                eventos de riesgo penal en 87% en el primer año</p>
+                        </div>
+
+                        <div class="mt-auto p-3 rounded"
+                            style="background: rgba(37, 99, 235, 0.1); border-left: 4px solid var(--color-azul-brillante);">
+                            <p class="mb-0 font-italic text-center"
+                                style="color: var(--color-azul-brillante); font-weight: 600;">
+                                💬 "No sabíamos dónde podía explotar la bomba. Ahora lo vemos todo."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caso 4 -->
+                <div class="col-lg-6 col-xl-3">
+                    <div class="card glass border-0 h-100 p-4">
+                        <div class="text-center mb-3">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                                style="width: 60px; height: 60px; background: var(--color-verde-claro); color: var(--color-gris-oscuro);">
+                                <i class="bi bi-geo-alt" style="font-size: 1.5rem;"></i>
+                            </div>
+                            <h5 style="color: var(--color-azul); font-weight: 700;">
+                                "Cuando llegó la FGR…"
+                            </h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong>Empresa:</strong> Agroindustria señalada por prácticas ambientales
+                            </p>
+                            <p class="mb-2"><strong>Problema:</strong> Detección de posible delito ecológico en zona
+                                protegida</p>
+                            <p class="mb-2"><strong>Impacto:</strong> Miedo, medios, demandas colectivas, cierre por
+                                presión social</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="mb-2"><strong style="color: var(--color-verde);">Solución:</strong> Uso de
+                                GeoCompliance360™ para acreditar ubicación legal y cumplimiento territorial</p>
+                            <p class="mb-2"><strong style="color: var(--color-azul);">Resultado:</strong> Resolución
+                                favorable con base en trazabilidad geojurídica</p>
+                        </div>
+
+                        <div class="mt-auto p-3 rounded"
+                            style="background: rgba(52, 211, 153, 0.1); border-left: 4px solid var(--color-verde-claro);">
+                            <p class="mb-0 font-italic text-center"
+                                style="color: var(--color-verde); font-weight: 600;">
+                                💬 "La defensa más fuerte fue la imagen en el mapa."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventajas vs Desventajas -->
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <div class="card border-0 h-100 p-4" style="background: var(--gradiente-secundario); color: white;">
+                        <h4 class="mb-3" style="font-family: 'Poppins', Arial, sans-serif; font-weight: 700;">
+                            <i class="bi bi-check-circle me-2"></i>Ventajas del Compliance Estratégico
+                        </h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✓ Protección inmediata de activos clave</li>
+                            <li class="mb-2">✓ Disminución de sanciones que paralizan operación</li>
+                            <li class="mb-2">✓ Tranquilidad del ejecutivo y del consejo</li>
+                            <li class="mb-2">✓ Blindaje de reputación institucional</li>
+                            <li class="mb-2">✓ Aumento de competitividad en licitaciones</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 h-100 p-4" style="background: var(--gradiente-oscuro); color: white;">
+                        <h4 class="mb-3" style="font-family: 'Poppins', Arial, sans-serif; font-weight: 700;">
+                            <i class="bi bi-x-circle me-2"></i>Desventajas Evitadas
+                        </h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✗ Pérdida económica directa multimillonaria</li>
+                            <li class="mb-2">✗ Clausura operativa temporal</li>
+                            <li class="mb-2">✗ Procesos penales individuales y organizacionales</li>
+                            <li class="mb-2">✗ Ruptura de contratos y pérdida de mercado</li>
+                            <li class="mb-2">✗ Exposición mediática, crisis y fuga de talentos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="py-5" style="background: var(--color-gris-claro);">
+        <div class="container fade-in">
+            <h2 class="text-center mb-4"
+                style="color: var(--color-azul); font-family: 'Poppins', Arial, sans-serif; font-weight: 900;">¿Por qué
+                elegirnos?</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 d-flex align-items-center">
+                    <span class="bi bi-shield-lock"
+                        style="font-size:2.5rem;color:var(--color-verde);margin-right:1rem;"></span>
+                    <div>
+                        <h5 class="mb-1">80% de nuestro equipo cuenta con posgrado</h5>
+                        <p class="mb-0 text-muted">Especialistas altamente calificados en compliance y normatividad</p>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-center">
+                    <span class="bi bi-bar-chart-line"
+                        style="font-size:2.5rem;color:var(--azul-profundo);margin-right:1rem;"></span>
+                    <div>
+                        <h5 class="mb-1">75% con más de 30 años de experiencia</h5>
+                        <p class="mb-0 text-muted">Conocimiento profundo del sector regulado mexicano</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-5" style="background: var(--gris-claro);">
+        <div class="container fade-in">
+            <h2 class="text-center mb-4"
+                style="color:var(--azul-profundo);font-family:'Poppins',Arial,sans-serif;font-weight:900;">Testimonios
+            </h2>
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="card border-0 shadow glass mb-4">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <p>"Lex Sentia nos ayudó a anticipar riesgos y fortalecer nuestra reputación."</p>
+                                <footer class="blockquote-footer mt-2">Juan Pérez, Director Legal, Empresa Energética
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card border-0 shadow glass mb-4">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <p>"Su enfoque personalizado y experiencia nos dio tranquilidad ante auditorías."</p>
+                                <footer class="blockquote-footer mt-2">María López, Gerente de Compliance, Sector
+                                    Público</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-5 bg-white">
+        <div class="container fade-in">
+            <h2 class="text-center mb-4"
+                style="color:var(--azul-profundo);font-family:'Poppins',Arial,sans-serif;font-weight:900;">Contáctanos
+            </h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form class="p-4 glass shadow rounded">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="tel" class="form-control" placeholder="Teléfono">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="Mensaje" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-verde w-100">Enviar</button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <p class="mb-1"><strong>Teléfono:</strong> +52 55 3275 6699</p>
+                        <p class="mb-1"><strong>Email:</strong> info@lexsentia.com.mx</p>
+                        <p class="mb-0"><strong>Dirección:</strong> Ciudad de México, CDMX</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background:linear-gradient(135deg, #1E3A8A 0%, #3B82F6 50%, #06B6D4 100%);color:#fff;">
+        <div class="container text-center">
+            <h4 class="mb-2">Cumplimiento que impulsa la confianza</h4>
+            <a href="#contacto" class="btn"
+                style="background:var(--amarillo-caldo);color:var(--negro-grafito);font-family:'Poppins',Arial,sans-serif;font-weight:700;border-radius:2rem;padding:0.7em 2em;">Hablemos
+                hoy</a>
+            <div class="mt-4">
+                <a href="#" class="me-3" style="color:#fff;"><span class="bi bi-linkedin"
+                        style="font-size:1.5rem;"></span></a>
+                <a href="#" class="me-3" style="color:#fff;"><span class="bi bi-twitter"
+                        style="font-size:1.5rem;"></span></a>
+                <a href="#" class="me-3" style="color:#fff;"><span class="bi bi-facebook"
+                        style="font-size:1.5rem;"></span></a>
+            </div>
+            <p class="mt-3 mb-0" style="font-size:0.95rem;">Lex Sentia Consultores – Compliance con visión de futuro.
+            </p>
+            <p class="mb-0" style="font-size:0.85rem;">&copy; 2025 Lex Sentia Consultores. Todos los derechos
+                reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

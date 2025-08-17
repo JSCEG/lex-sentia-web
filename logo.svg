@@ -1,0 +1,47 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a365d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2b6cb0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="scaleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3182ce;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2b6cb0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="30" cy="30" r="25" fill="url(#logoGradient)" opacity="0.1"/>
+  
+  <!-- Justice scale -->
+  <g transform="translate(30, 30)">
+    <!-- Base -->
+    <rect x="-1" y="15" width="2" height="8" fill="url(#scaleGradient)"/>
+    <rect x="-8" y="22" width="16" height="2" rx="1" fill="url(#scaleGradient)"/>
+    
+    <!-- Pole -->
+    <rect x="-0.5" y="-12" width="1" height="27" fill="url(#scaleGradient)"/>
+    
+    <!-- Cross beam -->
+    <rect x="-12" y="-12" width="24" height="1.5" rx="0.75" fill="url(#scaleGradient)"/>
+    
+    <!-- Left scale -->
+    <g transform="translate(-10, -10)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="url(#scaleGradient)" stroke-width="0.5"/>
+      <ellipse cx="0" cy="8" rx="4" ry="1.5" fill="none" stroke="url(#scaleGradient)" stroke-width="0.8"/>
+    </g>
+    
+    <!-- Right scale -->
+    <g transform="translate(10, -10)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="url(#scaleGradient)" stroke-width="0.5"/>
+      <ellipse cx="0" cy="8" rx="4" ry="1.5" fill="none" stroke="url(#scaleGradient)" stroke-width="0.8"/>
+    </g>
+  </g>
+  
+  <!-- Company name -->
+  <text x="65" y="25" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="url(#logoGradient)">LEX SENTIA</text>
+  <text x="65" y="42" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#4a5568">CONSULTORES</text>
+  
+  <!-- Decorative line -->
+  <line x1="65" y1="30" x2="190" y2="30" stroke="url(#logoGradient)" stroke-width="1" opacity="0.3"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a365d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2b6cb0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="url(#faviconGradient)"/>
+  
+  <!-- Justice scale -->
+  <g transform="translate(16, 16)">
+    <!-- Base -->
+    <rect x="-0.5" y="8" width="1" height="4" fill="white"/>
+    <rect x="-4" y="11" width="8" height="1" rx="0.5" fill="white"/>
+    
+    <!-- Pole -->
+    <rect x="-0.25" y="-6" width="0.5" height="14" fill="white"/>
+    
+    <!-- Cross beam -->
+    <rect x="-6" y="-6" width="12" height="0.8" rx="0.4" fill="white"/>
+    
+    <!-- Left scale -->
+    <g transform="translate(-5, -5)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="white" stroke-width="0.3"/>
+      <ellipse cx="0" cy="4" rx="2" ry="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+    </g>
+    
+    <!-- Right scale -->
+    <g transform="translate(5, -5)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="white" stroke-width="0.3"/>
+      <ellipse cx="0" cy="4" rx="2" ry="0.8" fill="none" stroke="white" stroke-width="0.4"/>
+    </g>
+  </g>
+</svg>
