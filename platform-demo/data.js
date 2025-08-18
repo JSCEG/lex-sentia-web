@@ -113,5 +113,13 @@ const mockData = {
     complianceChart: {
         labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago'],
         data: [75, 78, 82, 80, 85, 88, 86, 87]
-    }
+    },
+    locations: [
+        { name: 'México', coords: [19.4326, -99.1332], compliance: 95 },
+        { name: 'Colombia', coords: [4.7110, -74.0721], compliance: 82 },
+        { name: 'Argentina', coords: [-34.6037, -58.3816], compliance: 75 },
+        { name: 'España', coords: [40.4168, -3.7038], compliance: 98 },
+        { name: 'Brasil', coords: [-15.8267, -47.9218], compliance: 68 },
+        { name: 'Perú', coords: [-12.0464, -77.0428], compliance: 88 }
+    ]
 };

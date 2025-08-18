@@ -55,11 +55,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </div>
-            <div class="chart-container">
-                 <canvas id="compliance-chart"></canvas>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="chart-container h-100">
+                        <canvas id="compliance-chart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container h-100">
+                        <canvas id="status-chart"></canvas>
+                    </div>
+                </div>
             </div>
+            <div class="map-container" id="compliance-map"></div>
         `;
         renderComplianceChart();
+        renderStatusChart();
+        renderComplianceMap();
     };
 
     const renderObligations = () => {
@@ -166,16 +178,67 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="chart-container">
                 <h3>Generar Reporte de Cumplimiento</h3>
                 <p>Seleccione el rango de fechas y el tipo de reporte que desea generar.</p>
-                <div class="row g-3">
-                    <div class="col-md-4"><input type="date" class="form-control"></div>
-                    <div class="col-md-4"><input type="date" class="form-control"></div>
-                    <div class="col-md-4"><button class="btn btn-primary w-100">Generar Reporte</button></div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4"><input type="date" class="form-control" id="report-start-date"></div>
+                    <div class="col-md-4"><input type="date" class="form-control" id="report-end-date"></div>
+                    <div class="col-md-4"><button class="btn btn-primary w-100" id="generate-report-btn">Generar Reporte</button></div>
                 </div>
-                <div class="mt-4 p-4 border rounded">
-                    <p class="text-center text-muted">Aquí se mostraría el reporte generado.</p>
-                </div>
+                <div id="report-output"></div>
             </div>
         `;
+
+        document.getElementById('generate-report-btn').addEventListener('click', () => {
+            const reportOutput = document.getElementById('report-output');
+            const completedCount = mockData.obligations.filter(o => o.status === 'Completado').length;
+            const totalCount = mockData.obligations.length;
+            const complianceRate = ((completedCount / totalCount) * 100).toFixed(0);
+
+            reportOutput.innerHTML = `
+                <div class="report-container">
+                    <div class="report-header">
+                        <img src="../img/logo.png" alt="Lex Sentia" style="height: 40px; margin-bottom: 1rem;">
+                        <h4>Reporte de Cumplimiento</h4>
+                        <p class="text-muted">Periodo: 01/01/2025 - 31/08/2025</p>
+                    </div>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="report-kpi">
+                                <div class="value">${totalCount}</div>
+                                <div class="label">Obligaciones Gestionadas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="report-kpi">
+                                <div class="value">${completedCount}</div>
+                                <div class="label">Completadas a Tiempo</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="report-kpi">
+                                <div class="value">${complianceRate}%</div>
+                                <div class="label">Tasa de Cumplimiento</div>
+                            </div>
+                        </div>
+                    </div>
+                    <h5>Detalle de Obligaciones</h5>
+                    <table class="table">
+                        <thead>
+                            <tr><th>Obligación</th><th>Categoría</th><th>Estado</th><th>Fecha de Cierre</th></tr>
+                        </thead>
+                        <tbody>
+                            ${mockData.obligations.slice(0, 4).map(ob => `
+                                <tr>
+                                    <td>${ob.title}</td>
+                                    <td>${ob.category}</td>
+                                    <td><span class="status-badge ${getBadgeClass(ob.status)}">${ob.status}</span></td>
+                                    <td>${ob.status === 'Completado' ? ob.dueDate : 'N/A'}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        });
     };
 
     // --- LÓGICA DE NAVEGACIÓN ---
@@ -252,6 +315,73 @@ document.addEventListener('DOMContentLoaded', () => {
                 responsive: true,
                 maintainAspectRatio: false
             }
+        });
+    };
+
+    const renderStatusChart = () => {
+        const statusCounts = mockData.obligations.reduce((acc, ob) => {
+            acc[ob.status] = (acc[ob.status] || 0) + 1;
+            return acc;
+        }, {});
+
+        const ctx = document.getElementById('status-chart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(statusCounts),
+                datasets: [{
+                    label: 'Obligaciones por Estado',
+                    data: Object.values(statusCounts),
+                    backgroundColor: [
+                        '#fef9c3', // Pendiente
+                        '#dcfce7', // Completado
+                        '#fee2e2'  // Vencido
+                    ],
+                    borderColor: [
+                        '#fef9c3',
+                        '#dcfce7',
+                        '#fee2e2'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Obligaciones por Estado'
+                    }
+                }
+            }
+        });
+    };
+
+    const renderComplianceMap = () => {
+        const map = L.map('compliance-map').setView([25, -30], 2);
+        L.maptilerLayer({
+            apiKey: 'YOUR_MAPTILER_API_KEY', // Reemplazar con tu clave de API de MapTiler
+            style: L.MaptilerStyle.STREET, 
+        }).addTo(map);
+
+        mockData.locations.forEach(loc => {
+            let color = '#166534'; // Verde (bueno)
+            if (loc.compliance < 90) color = '#f59e0b'; // Amarillo (regular)
+            if (loc.compliance < 75) color = '#991b1b'; // Rojo (malo)
+
+            L.circleMarker(loc.coords, { 
+                radius: 10, 
+                fillColor: color, 
+                color: '#fff', 
+                weight: 2, 
+                opacity: 1, 
+                fillOpacity: 0.8 
+            })
+            .addTo(map)
+            .bindPopup(`<b>${loc.name}</b><br>Cumplimiento: ${loc.compliance}%`);
         });
     };
     
