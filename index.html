@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lex Sentia Consultores - Compliance Estratégico 2025</title>
+    <meta name="description"
+        content="Planifique, implemente y mantenga el cumplimiento normativo con confianza. Estrategias claras para cumplir y crecer de manera sostenible.">
+    <meta name="keywords" content="compliance, normativo, legal, consultoría, estrategia, cumplimiento">
+    <link rel="icon" href="favicon.svg">
+
+    <!-- Libs & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://cdn.maptiler.com/maptiler-sdk-js/v3.6.1/maptiler-sdk.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#hero">
+                <img src="img/logo.png" alt="Lex Sentia" class="navbar-logo me-2">
+                <span class="brand-text">Lex Sentia</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#soluciones-cifras">Soluciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#insights">Insights</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#metodologia">Metodología</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#casos-exito">Casos de Éxito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="navbar-cta">
+                    <a href="#contacto" class="btn btn-primary btn-sm">Contáctanos</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section V2 con Leaflet Map -->
+    <section id="hero" class="hero-section-v2">
+        <div class="hero-background-image"></div>
+        <div class="hero-overlay"></div>
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content text-white">
+                        <h1 class="display-3 fw-bolder mb-4">Compliance Inteligente: <span class="text-gradient-light">Conectando Riesgos, Creando Valor.</span></h1>
+                        <p class="lead mb-5">Visualice y gestione el complejo universo del cumplimiento normativo con nuestra tecnología. Transformamos datos en decisiones estratégicas que protegen y potencian su organización.</p>
+                        <div class="hero-buttons d-flex flex-wrap gap-3">
+                            <a href="#contacto" class="btn btn-primary btn-lg"><i class="bi bi-calendar-check me-2"></i>Solicitar Demo</a>
+                            <a href="#soluciones-cifras" class="btn btn-outline-light btn-lg"><i class="bi bi-graph-up me-2"></i>Ver Soluciones</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div id="leaflet-map" style="width: 100%; height: 600px; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros Section (Original Mejorada) -->
+    <section id="nosotros" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-image">
+                        <div class="image-container">
+                            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Equipo de Lex Sentia en una reunión" class="img-fluid rounded-4 shadow-lg">
+                            <div class="image-overlay"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="section-content ps-lg-5">
+                        <div class="section-header mb-5 text-start">
+                            <h6 class="text-primary fw-semibold mb-3">SOBRE NOSOTROS</h6>
+                            <h2 class="display-6 fw-bold mb-4">Transformando el Compliance en Ventaja Competitiva</h2>
+                        </div>
+                        <div class="mission-vision">
+                            <div class="mission-item mb-4" data-aos="fade-up" data-aos-delay="300">
+                                <div class="mission-icon"><i class="bi bi-target"></i></div>
+                                <div class="mission-content">
+                                    <h5 class="fw-bold mb-2">Objetivo</h5>
+                                    <p class="text-muted">Ayudamos a gobiernos, reguladores y empresas a dejar de reaccionar ante la ley, y comenzar a planear y obtener valor desde el cumplimiento normativo y legalidad inteligente.</p>
+                                </div>
+                            </div>
+                            <div class="mission-item mb-4" data-aos="fade-up" data-aos-delay="400">
+                                <div class="mission-icon"><i class="bi bi-compass"></i></div>
+                                <div class="mission-content">
+                                    <h5 class="fw-bold mb-2">Misión</h5>
+                                    <p class="text-muted">Diseñar, implementar y fortalecer estructuras de cumplimiento legal que protejan penalmente a las organizaciones públicas y privadas, prevengan riesgos institucionales y legitimen sus decisiones.</p>
+                                </div>
+                            </div>
+                            <div class="mission-item" data-aos="fade-up" data-aos-delay="500">
+                                <div class="mission-icon"><i class="bi bi-eye"></i></div>
+                                <div class="mission-content">
+                                    <h5 class="fw-bold mb-2">Visión</h5>
+                                    <p class="text-muted">Ser la firma líder en compliance penal reconocida para transformar riesgos penales en confianza institucional, anticipando conflictos y diseñando sistemas que legitimen el actuar ético.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section (Original) -->
+    <section id="servicios" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h6 class="text-primary fw-semibold mb-3">NUESTROS SERVICIOS</h6>
+                    <h2 class="display-6 fw-bold mb-4">Soluciones Integrales de Compliance</h2>
+                    <p class="lead text-muted">Ofrecemos servicios especializados que cubren todas las necesidades de cumplimiento normativo de su organización.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100"><div class="service-card"><div class="service-icon"><i class="bi bi-search"></i></div><h5 class="fw-bold mb-3">Compliance Estratégico</h5><p class="text-muted mb-3">Diagnóstico, defensa, evidencia y protocolos personalizados.</p></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200"><div class="service-card"><div class="service-icon"><i class="bi bi-geo-alt"></i></div><h5 class="fw-bold mb-3">Visitas de Verificación</h5><p class="text-muted mb-3">Preparación, simulacros y protocolos para entes reguladores.</p></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300"><div class="service-card"><div class="service-icon"><i class="bi bi-robot"></i></div><h5 class="fw-bold mb-3">Compliance Digitalizado</h5><p class="text-muted mb-3">IA, RPA, dashboards y trazabilidad automatizada.</p></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400"><div class="service-card"><div class="service-icon"><i class="bi bi-mortarboard"></i></div><h5 class="fw-bold mb-3">Capacitación Ejecutiva</h5><p class="text-muted mb-3">Programas sectoriales y certificaciones para directivos.</p></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500"><div class="service-card"><div class="service-icon"><i class="bi bi-gear"></i></div><h5 class="fw-bold mb-3">Servicios por Sector</h5><p class="text-muted mb-3">Especialización en energía, financiero, salud y tecnológico.</p></div></div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600"><div class="service-card"><div class="service-icon"><i class="bi bi-bar-chart"></i></div><h5 class="fw-bold mb-3">I+D+i</h5><p class="text-muted mb-3">Análisis, casos, evidencia científica y soluciones tecnológicas.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluciones en Cifras Section (Nueva) -->
+    <section id="soluciones-cifras" class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h6 class="text-primary fw-semibold mb-3">NUESTRAS SOLUCIONES EN CIFRAS</h6>
+                    <h2 class="display-6 fw-bold mb-4">Del Dato a la Decisión</h2>
+                    <p class="lead text-muted">Transformamos las infografías estáticas en visualizaciones interactivas que demuestran el valor real de nuestras soluciones de compliance.</p>
+                </div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Columna 1: Compliance Penal Energético -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="kpi-card h-100">
+                        <h5 class="fw-bold mb-4">Compliance Penal Energético</h5>
+                        <div id="gauge-roi" style="height: 220px;"></div>
+                        <div id="liquid-reduction" style="height: 220px; margin-top: -20px;"></div>
+                    </div>
+                </div>
+                <!-- Columna 2: Numeralia Sector Energía -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="kpi-card h-100">
+                        <h5 class="fw-bold mb-4">Numeralia Sector Energía</h5>
+                        <div id="pie-incumplimiento" style="height: 220px;"></div>
+                        <div id="bar-multas" style="height: 220px;"></div>
+                    </div>
+                </div>
+                <!-- Columna 3: Sectores Regulados -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="kpi-card h-100">
+                        <h5 class="fw-bold mb-4">Sectores Regulados</h5>
+                        <div id="bar-respuesta" style="height: 220px;"></div>
+                        <div class="kpi-text-group">
+                            <div class="kpi-text-item">
+                                <div class="kpi-value">72%</div>
+                                <div class="kpi-label">Reducción de sanciones</div>
+                            </div>
+                            <div class="kpi-text-item">
+                                <div class="kpi-value">65%</div>
+                                <div class="kpi-label">Empresas sin sistema</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section con ECharts (Existente) -->
+    <section id="insights" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h6 class="text-primary fw-semibold mb-3">DATOS Y RESULTADOS</h6>
+                    <h2 class="display-6 fw-bold mb-4">Insights Interactivos</h2>
+                    <p class="lead text-muted">Visualice nuestro impacto y la distribución de los desafíos de compliance que abordamos. Interactúe con los datos para explorar los resultados.</p>
+                </div>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-7" data-aos="fade-right"><div class="chart-container shadow-lg rounded-4"><div id="echarts-bar-sector" style="width: 100%; height: 450px;"></div></div></div>
+                <div class="col-lg-5" data-aos="fade-left"><div class="chart-container shadow-lg rounded-4"><div id="echarts-pie-riesgos" style="width: 100%; height: 450px;"></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodología Section (Original Restaurada) -->
+    <section id="metodologia" class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h6 class="text-primary fw-semibold mb-3">NUESTRA METODOLOGÍA</h6>
+                    <h2 class="display-6 fw-bold mb-4">Cronología Estratégica del Compliance Penal</h2>
+                    <p class="lead text-muted">Metodología probada en 3 fases estratégicas que garantizan la protección integral de su organización.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="methodology-card phase-1"><div class="phase-number">01</div><div class="phase-icon"><i class="bi bi-shield-check"></i></div><h4 class="fw-bold mb-3">Fase Ex-ante</h4><h6 class="text-muted mb-4">Prevención y Blindaje</h6><p class="mb-4">Anticipar y evitar que ocurra el hecho delictivo mediante sistemas preventivos robustos.</p><div class="phase-quote"><i class="bi bi-quote"></i><p>"El mejor ilícito es el que no sucede."</p></div></div></div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="methodology-card phase-2"><div class="phase-number">02</div><div class="phase-icon"><i class="bi bi-exclamation-triangle"></i></div><h4 class="fw-bold mb-3">Fase Presente</h4><h6 class="text-muted mb-4">Delimitación y Control</h6><p class="mb-4">Controlar, documentar y responder frente a un evento actual con enfoque de minimización del impacto.</p><div class="phase-quote"><i class="bi bi-quote"></i><p>"Lo que se haga en las primeras 24 horas define el destino penal."</p></div></div></div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300"><div class="methodology-card phase-3"><div class="phase-number">03</div><div class="phase-icon"><i class="bi bi-arrow-clockwise"></i></div><h4 class="fw-bold mb-3">Fase Ex Post</h4><h6 class="text-muted mb-4">Defensa y Mejora</h6><p class="mb-4">Defender la reputación institucional y prevenir reincidencias mediante estrategias defensivas.</p><div class="phase-quote"><i class="bi bi-quote"></i><p>"Un hecho no controlado no debe destruir la credibilidad."</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Éxito Section (Original Restaurada) -->
+    <section id="casos-exito" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h6 class="text-primary fw-semibold mb-3">CASOS DE ÉXITO</h6>
+                    <h2 class="display-6 fw-bold mb-4">Historias que Marcan la Diferencia</h2>
+                    <p class="lead text-muted">Casos reales donde nuestra metodología ha transformado riesgos en oportunidades de crecimiento.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100"><div class="case-card"><div class="case-header"><div class="case-icon"><i class="bi bi-search"></i></div><h5 class="fw-bold">"La Inspección Inesperada"</h5></div><div class="case-content"><p><strong>Problema:</strong> Visita sorpresa de la CNE sin sistema de control de evidencia.</p><p><strong class="text-success">Solución:</strong> Implementación de EviTrack® con captación móvil + respaldo cloud.</p><p><strong class="text-primary">Resultado:</strong> Se evitó multa de $7.2 millones de pesos.</p></div></div></div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200"><div class="case-card"><div class="case-header"><div class="case-icon"><i class="bi bi-person-check"></i></div><h5 class="fw-bold">"El ejecutivo acusado"</h5></div><div class="case-content"><p><strong>Problema:</strong> Señalamiento penal contra directivo por "negligencia en permisos".</p><p><strong class="text-success">Solución:</strong> Uso de LexBotAI™ para sustentar cada decisión con trazabilidad legal.</p><p><strong class="text-primary">Resultado:</strong> Exoneración por existencia de debida diligencia documentada.</p></div></div></div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300"><div class="case-card"><div class="case-header"><div class="case-icon"><i class="bi bi-building"></i></div><h5 class="fw-bold">"El error silencioso"</h5></div><div class="case-content"><p><strong>Problema:</strong> No se actualizó una obligación legal en un solo centro de trabajo.</p><p><strong class="text-success">Solución:</strong> Plataforma SentinelaSOA™ para monitoreo predictivo multisitio.</p><p><strong class="text-primary">Resultado:</strong> Disminución de eventos de riesgo penal en 87%.</p></div></div></div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400"><div class="case-card"><div class="case-header"><div class="case-icon"><i class="bi bi-geo-alt"></i></div><h5 class="fw-bold">"Cuando llegó la FGR…"</h5></div><div class="case-content"><p><strong>Problema:</strong> Detección de posible delito ecológico en zona protegida.</p><p><strong class="text-success">Solución:</strong> Uso de GeoCompliance360™ para acreditar ubicación legal.</p><p><strong class="text-primary">Resultado:</strong> Resolución favorable con base en trazabilidad geojurídica.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section (Mejorada) -->
+    <section id="contacto" class="section-padding bg-light">
+        <div class="container" data-aos="fade-up">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="contact-container">
+                        <div class="row g-0">
+                            <div class="col-lg-5 contact-info-col">
+                                <h3 class="text-white mb-4">Información de Contacto</h3>
+                                <div class="contact-item"><i class="bi bi-telephone"></i><div><h6 class="fw-semibold">Teléfono</h6><p>+52 55 3275 6699</p></div></div>
+                                <div class="contact-item"><i class="bi bi-envelope"></i><div><h6 class="fw-semibold">Email</h6><p>info@lexsentia.com.mx</p></div></div>
+                                <div class="contact-item"><i class="bi bi-geo-alt"></i><div><h6 class="fw-semibold">Dirección</h6><p>Ciudad de México, CDMX</p></div></div>
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="contact-form-container">
+                                    <h3 class="mb-4">Hablemos de su Compliance</h3>
+                                    <form class="contact-form" id="contactForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-6"><input type="text" class="form-control" placeholder="Nombre completo" required></div>
+                                            <div class="col-md-6"><input type="email" class="form-control" placeholder="Correo electrónico" required></div>
+                                            <div class="col-12"><select class="form-select" required><option selected disabled value="">Servicio de interés...</option><option>Compliance Estratégico</option><option>Visitas de Verificación</option><option>Compliance Digitalizado</option></select></div>
+                                            <div class="col-12"><textarea class="form-control" rows="4" placeholder="Su mensaje..." required></textarea></div>
+                                            <div class="col-12"><button type="submit" class="btn btn-primary w-100 btn-lg"><i class="bi bi-send me-2"></i>Enviar mensaje</button></div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Mejorado -->
+    <footer class="footer-enhanced">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-col">
+                        <a href="#" class="d-flex align-items-center mb-3 text-decoration-none">
+                            <img src="img/logo.png" alt="Lex Sentia" class="footer-logo me-2">
+                            <span class="footer-brand-text">Lex Sentia</span>
+                        </a>
+                        <p class="footer-tagline">Cumplimiento que impulsa la confianza.</p>
+                        <div class="social-links mt-4">
+                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-col">
+                        <h6 class="footer-col-title">Navegación</h6>
+                        <ul class="footer-links">
+                            <li><a href="#nosotros">Nosotros</a></li>
+                            <li><a href="#servicios">Servicios</a></li>
+                            <li><a href="#metodologia">Metodología</a></li>
+                            <li><a href="#casos-exito">Casos de Éxito</a></li>
+                            <li><a href="#contacto">Contacto</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-col">
+                        <h6 class="footer-col-title">Legal</h6>
+                        <ul class="footer-links">
+                            <li><a href="#">Aviso de Privacidad</a></li>
+                            <li><a href="#">Términos y Condiciones</a></li>
+                            <li><a href="#">Política de Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-col">
+                        <h6 class="footer-col-title">Contacto</h6>
+                        <ul class="footer-links footer-contact">
+                            <li><i class="bi bi-telephone"></i> <span>+52 55 3275 6699</span></li>
+                            <li><i class="bi bi-envelope"></i> <span>info@lexsentia.com.mx</span></li>
+                            <li><i class="bi bi-geo-alt"></i> <span>Ciudad de México, CDMX</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Lex Sentia Consultores. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-liquidfill@3.1.0/dist/echarts-liquidfill.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.maptiler.com/maptiler-sdk-js/v3.6.1/maptiler-sdk.umd.min.js"></script>
+    <script src="https://cdn.maptiler.com/leaflet-maptilersdk/v4.1.0/leaflet-maptilersdk.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
