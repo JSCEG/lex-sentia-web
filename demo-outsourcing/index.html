@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Portal de Cliente | Lex Sentia</title>
+
+    <!-- Estilos del Sitio Principal -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+
+    <!-- Estilos Específicos del Demo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar del Sitio -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../img/logo.png" alt="Lex Sentia" class="navbar-logo me-3">
+                <div class="brand-content">
+                    <span class="brand-text">Lex Sentia</span>
+                    <small class="brand-subtitle d-block">Consultores</small>
+                </div>
+            </a>
+            <div class="navbar-cta d-flex gap-2">
+                <a href="../index.html#demos" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver a Demos
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor del Portal -->
+    <main class="container py-5">
+        <div class="page-header text-center">
+            <h1>Portal de Cliente</h1>
+            <p class="lead text-muted">Su centro de comunicación y monitoreo con su Oficial de Cumplimiento asignado.</p>
+        </div>
+
+        <div class="row g-4 g-lg-5">
+            <!-- Columna Principal: Feed de Comunicación -->
+            <div class="col-lg-8">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <h4><i class="bi bi-activity me-2"></i>Actividad Reciente</h4>
+                    </div>
+                    <div class="widget-body">
+                        <div class="communication-feed" id="communication-feed">
+                            <!-- Las actualizaciones del consultor aparecerán aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Lateral: Perfil y Acciones -->
+            <div class="col-lg-4">
+                <!-- Perfil del Consultor -->
+                <div class="widget-card mb-4">
+                    <div class="consultant-profile">
+                        <img src="https://images.pexels.com/photos/3785079/pexels-photo-3785079.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Carlos Mendoza" class="consultant-avatar">
+                        <h5 class="mb-0">Carlos Mendoza</h5>
+                        <p class="text-muted">Su Oficial de Cumplimiento</p>
+                        <div class="d-flex gap-2 mt-2">
+                            <a href="#" class="btn btn-sm btn-primary w-100">Enviar Email</a>
+                            <a href="#" class="btn btn-sm btn-outline-primary w-100">Agendar Llamada</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPIs -->
+                <div class="widget-card mb-4">
+                    <div class="widget-header">
+                        <h6><i class="bi bi-graph-up me-2"></i>Estado General</h6>
+                    </div>
+                    <ul class="kpi-list">
+                        <li><span>Riesgos Monitoreados</span><span class="badge bg-primary-light text-primary">45</span></li>
+                        <li><span>Políticas Actualizadas</span><span class="badge bg-primary-light text-primary">12</span></li>
+                        <li><span>Consultas Resolvidas</span><span class="badge bg-primary-light text-primary">38</span></li>
+                    </ul>
+                </div>
+
+                <!-- Soporte -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <h6><i class="bi bi-headset me-2"></i>Soporte Experto</h6>
+                    </div>
+                    <div class="widget-body text-center">
+                        <p class="small text-muted">¿Tiene una consulta urgente? Notifique a su oficial de cumplimiento.</p>
+                        <button class="btn btn-secondary w-100" id="support-button">Solicitar Soporte Urgente</button>
+                        <div id="support-feedback" class="feedback-message"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
