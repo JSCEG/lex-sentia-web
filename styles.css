@@ -340,162 +340,187 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ========================================
-   FOOTER
+   FOOTER MEJORADO
    ======================================== */
-.footer {
-    background: var(--bg-dark);
+.footer-enhanced {
+    background-color: var(--bg-dark);
     color: var(--text-muted);
-    padding: 3rem 0;
+    padding: 5rem 0 0;
 }
 
-.social-links {
+.footer-col .footer-logo {
+    height: 40px;
+    filter: brightness(0) invert(1);
+}
+
+.footer-col .footer-brand-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.footer-col .footer-tagline {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.footer-col-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition), padding-left var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--text-light);
+    padding-left: 5px;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+}
+
+.footer-contact i {
+    margin-top: 5px;
+    margin-right: 10px;
+    color: var(--primary-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 0;
+    margin-top: 4rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Re-using social links styles from previous implementation */
+.footer-enhanced .social-links {
     display: flex;
     gap: 1rem;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
 }
 
-.social-link {
-    width: 44px;
-    height: 44px;
+.footer-enhanced .social-link {
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-muted);
+    color: var(--text-light);
     background-color: #374151;
     border-radius: 50%;
     text-decoration: none;
-    font-size: 1.2rem;
+    font-size: 1rem;
     transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
 
-.social-link:hover {
+.footer-enhanced .social-link:hover {
     background-color: var(--primary);
-    color: var(--text-light);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 /* ========================================
-   BOTONES
+   SECCIÓN PRECIOS
    ======================================== */
-.btn {
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    padding: 0.8rem 2rem;
-    transition: transform var(--transition), box-shadow var(--transition);
-    border: none;
-}
-
-.btn:hover { transform: translateY(-2px); }
-
-.btn-primary {
-    background: var(--gradient-primary);
-    color: white;
-}
-.btn-primary:hover { box-shadow: var(--shadow-lg); color: white; }
-
-.btn-lg { padding: 1rem 2.5rem; font-size: 1.1rem; }
-
-/* ========================================
-   SCROLLBAR
-   ======================================== */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #e5e7eb; }
-::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
-
-/* ========================================
-   SELECCIÓN DE TEXTO
-   ======================================== */
-::selection { background: var(--primary); color: white; }
-
-/* ========================================
-   LEAFLET MAP CUSTOM STYLES
-   ======================================== */
-#leaflet-map {
-    z-index: 1;
-}
-
-.leaflet-popup-content-wrapper {
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-}
-
-.leaflet-popup-content {
-    font-family: var(--font-sans);
-    padding: 0.5rem;
-}
-
-.leaflet-popup-content h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 0.5rem;
-}
-
-.leaflet-popup-content p {
-    margin: 0.25rem 0;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.leaflet-popup-content .badge {
-    font-weight: 600;
-}
-
-
-/* ========================================
-   SECCIÓN SOLUCIONES EN CIFRAS (KPIs)
-   ======================================== */
-.kpi-card {
-    background: var(--bg-light);
+.pricing-card {
+    background-color: var(--bg-primary);
     border-radius: var(--radius-lg);
-    padding: 2rem;
-    text-align: center;
+    padding: 2.5rem;
     box-shadow: var(--shadow);
     transition: transform var(--transition), box-shadow var(--transition);
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
 }
 
-.kpi-card:hover {
+.pricing-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
 }
 
-.kpi-card h5 {
+.pricing-card.featured {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1), var(--shadow-lg);
+}
+
+.pricing-header {
+    margin-bottom: 2rem;
+}
+
+.pricing-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--primary);
-    margin-bottom: 1.5rem;
-}
-
-.kpi-text-group {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e5e7eb;
-}
-
-.kpi-text-item {
     margin-bottom: 1rem;
 }
 
-.kpi-text-item:last-child {
-    margin-bottom: 0;
-}
-
-.kpi-value {
-    font-size: 2rem;
+.pricing-price {
+    font-family: var(--font-display);
+    font-size: 3rem;
     font-weight: 800;
-    color: var(--secondary-dark);
-    line-height: 1.2;
+    color: var(--text-primary);
+    line-height: 1;
 }
 
-.kpi-label {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+.pricing-period {
+    font-size: 1rem;
     font-weight: 500;
+    color: var(--text-muted);
 }
 
-::-moz-selection { background: var(--primary); color: white; }
+.pricing-body {
+    flex-grow: 1;
+}
+
+.pricing-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.pricing-features li {
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+.pricing-features li i {
+    font-size: 1.1rem;
+}
+
+.pricing-guarantee {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
 
 /* ========================================
    FOOTER MEJORADO
