@@ -153,4 +153,398 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 1500);
         });
     }
+
+    // --- MAPA DE LA SECCIÓN NOSOTROS ---
+    const initNosotrosMap = () => {
+        const mapDom = document.getElementById('map');
+        if (!mapDom) { return; }
+
+        if (mapDom._leaflet_id) { return; }
+
+        // Crear el mapa centrado en México
+        const map = L.map('map', {
+            center: [19.4326, -99.1332], // Ciudad de México
+            zoom: 6,
+            minZoom: 5,
+            maxZoom: 12,
+        });
+
+        // Añadir el layer base
+        const key = 'jAAFQsMBZ9a6VIm2dCwg';
+        L.maptiler.maptilerLayer({
+            apiKey: key,
+            style: "winter-v2",
+        }).addTo(map);
+
+        // Oficinas y casos de éxito empresariales con IA y automatización
+        const casosExito = [
+            {
+                lat: 19.4326,
+                lng: -99.1332,
+                empresa: 'Banco Nacional CDMX',
+                sector: 'Financiero',
+                title: 'IA Anti-Fraude Implementada',
+                riesgoMitigado: 'Lavado de dinero y fraude transaccional',
+                solucion: 'Sistema de IA para detección automática de patrones sospechosos',
+                impacto: '$45M MXN en multas evitadas',
+                testimonio: '"La automatización de nuestros procesos de compliance nos permitió detectar un 95% más de transacciones sospechosas." - Director de Riesgos',
+                tecnologia: 'Machine Learning + RPA',
+                tipo: 'ia-success',
+                color: '#8B5CF6' // Morado para IA
+            },
+            {
+                lat: 20.6597,
+                lng: -103.3496,
+                empresa: 'TechCorp Guadalajara',
+                sector: 'Tecnología',
+                title: 'Automatización de Compliance GDPR',
+                riesgoMitigado: 'Violaciones de privacidad y protección de datos',
+                solucion: 'Plataforma automatizada de gestión de consentimientos y derechos ARCO',
+                impacto: '99.7% de cumplimiento normativo',
+                testimonio: '"Los bots automatizan todo el proceso. Ahora gestionamos 50,000+ solicitudes sin intervención humana." - CTO',
+                tecnologia: 'AI Chatbots + Blockchain',
+                tipo: 'automation',
+                color: '#10B981' // Verde para automatización
+            },
+            {
+                lat: 25.6866,
+                lng: -100.3161,
+                empresa: 'IndustrialMax Monterrey',
+                sector: 'Manufactura',
+                title: 'IA Predictiva para Compliance Ambiental',
+                riesgoMitigado: 'Sanciones ambientales y paros de producción',
+                solucion: 'Sistema predictivo que anticipa incumplimientos ambientales',
+                impacto: '87% reducción en incidents compliance',
+                testimonio: '"La IA predice problemas antes de que ocurran. Hemos evitado 12 sanciones este año." - Gerente de Sustentabilidad',
+                tecnologia: 'IoT + Predictive AI',
+                tipo: 'predictive',
+                color: '#F59E0B' // Amarillo para predictivo
+            },
+            {
+                lat: 21.1619,
+                lng: -86.8515,
+                empresa: 'Hotelera Riviera Maya',
+                sector: 'Turismo',
+                title: 'Compliance Automatizado Multi-jurisdiccional',
+                riesgoMitigado: 'Cumplimiento fiscal y laboral internacional',
+                solucion: 'Bot de compliance que adapta políticas según jurisdicción del huésped',
+                impacto: '100% compliance en 23 países',
+                testimonio: '"El sistema automáticamente ajusta nuestras políticas según la nacionalidad del cliente. Es revolucionario." - Directora Legal',
+                tecnologia: 'AI Legal Engine + API Integration',
+                tipo: 'multi-jurisdiction',
+                color: '#EF4444' // Rojo para multi-jurisdicción
+            },
+            {
+                lat: 19.0414,
+                lng: -98.2063,
+                empresa: 'Pharma Innovation Puebla',
+                sector: 'Farmacéutico',
+                title: 'IA para Compliance Regulatorio FDA/COFEPRIS',
+                riesgoMitigado: 'Rechazos regulatorios y retrasos en aprobaciones',
+                solucion: 'Sistema de IA que verifica automáticamente cumplimiento regulatorio en tiempo real',
+                impacto: '95% de aprobaciones en primer intento',
+                testimonio: '"La IA revisa documentos 100x más rápido que humanos y con 99.8% de precisión." - Director Regulatorio',
+                tecnologia: 'NLP + Document AI',
+                tipo: 'regulatory-ai',
+                color: '#06B6D4' // Cyan para regulatorio
+            },
+            {
+                lat: 19.4285,
+                lng: -99.1277,
+                empresa: 'Oficina Central Lex Sentia',
+                sector: 'Consultoría Legal',
+                title: 'Centro de Innovación en Compliance IA',
+                riesgoMitigado: 'Desarrollo de soluciones próxima generación',
+                solucion: 'Hub de desarrollo de IA aplicada a compliance y automatización legal',
+                impacto: '200+ empresas beneficiadas',
+                testimonio: '"Desde aquí desarrollamos las soluciones de IA más avanzadas para compliance en LATAM." - CEO Lex Sentia',
+                tecnologia: 'R&D Center + AI Lab',
+                tipo: 'headquarters',
+                color: '#1E3A8A' // Azul principal para sede
+            }
+        ];
+
+        // Crear marcadores para cada caso de éxito
+        casosExito.forEach(caso => {
+            // Crear icono personalizado según el tipo
+            const iconHtml = caso.tipo === 'headquarters'
+                ? `<div style="
+                    background: linear-gradient(135deg, ${caso.color}, #3B82F6);
+                    width: 28px;
+                    height: 28px;
+                    border-radius: 50%;
+                    border: 4px solid white;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 14px;
+                    color: white;
+                    font-weight: bold;
+                ">🏢</div>`
+                : `<div style="
+                    background: linear-gradient(135deg, ${caso.color}, #ffffff);
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 50%;
+                    border: 3px solid white;
+                    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 12px;
+                ">🤖</div>`;
+
+            const customIcon = L.divIcon({
+                className: 'custom-marker-advanced',
+                html: iconHtml,
+                iconSize: caso.tipo === 'headquarters' ? [36, 36] : [30, 30],
+                iconAnchor: caso.tipo === 'headquarters' ? [18, 18] : [15, 15]
+            });
+
+            const marker = L.marker([caso.lat, caso.lng], { icon: customIcon })
+                .addTo(map);
+
+            // Popup avanzado con información detallada
+            const popupContent = `
+                <div class="map-popup-advanced">
+                    <div class="popup-header" style="background: linear-gradient(135deg, ${caso.color}, rgba(255,255,255,0.1));">
+                        <h6 class="popup-title">${caso.empresa}</h6>
+                        <span class="popup-sector">${caso.sector}</span>
+                    </div>
+                    <div class="popup-content">
+                        <div class="popup-solution">
+                            <h6 class="solution-title">
+                                <i class="bi bi-robot" style="color: ${caso.color};"></i> 
+                                ${caso.title}
+                            </h6>
+                            <p class="solution-description">${caso.solucion}</p>
+                        </div>
+                        
+                        <div class="popup-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Riesgo Mitigado:</span>
+                                <span class="metric-value">${caso.riesgoMitigado}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Tecnología:</span>
+                                <span class="metric-tech">${caso.tecnologia}</span>
+                            </div>
+                            <div class="metric-impact">
+                                <i class="bi bi-graph-up-arrow"></i>
+                                <strong>${caso.impacto}</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="popup-testimonial">
+                            <i class="bi bi-quote"></i>
+                            <em>${caso.testimonio}</em>
+                        </div>
+                        
+                        <div class="popup-cta">
+                            <a href="#contacto" class="btn-mini" style="background: ${caso.color};">
+                                <i class="bi bi-chat-dots"></i> Consultar Solución Similar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent, {
+                maxWidth: 350,
+                className: 'custom-popup-advanced'
+            });
+        });
+    };
+
+    // Inicializar el mapa de nosotros
+    initNosotrosMap();
+
+    // === FUNCIONALIDADES PROFESIONALES ADICIONALES ===
+
+    // Smooth scrolling mejorado para enlaces internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offsetTop = target.offsetTop - 80; // Ajuste para navbar
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Navbar scroll effect mejorado
+    let lastScrollTop = 0;
+    const mainNavbar = document.getElementById('mainNavbar');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Añadir/quitar clase scrolled
+        if (scrollTop > 50) {
+            mainNavbar.classList.add('scrolled');
+        } else {
+            mainNavbar.classList.remove('scrolled');
+        }
+
+        // Hide/show navbar en scroll
+        if (scrollTop > lastScrollTop && scrollTop > 200) {
+            mainNavbar.style.transform = 'translateY(-100%)';
+        } else {
+            mainNavbar.style.transform = 'translateY(0)';
+        }
+        lastScrollTop = scrollTop;
+    });
+
+    // Loading states para botones
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            if (this.getAttribute('href') === '#contacto' || this.type === 'submit') {
+                this.classList.add('loading');
+                setTimeout(() => {
+                    this.classList.remove('loading');
+                }, 2000);
+            }
+        });
+    });
+
+    // Newsletter form
+    const newsletterForm = document.querySelector('.newsletter-input-group');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const button = this.querySelector('.newsletter-btn');
+            const input = this.querySelector('.newsletter-input');
+
+            button.classList.add('loading');
+            button.innerHTML = '<i class="bi bi-check-circle"></i> ¡Suscrito!';
+
+            setTimeout(() => {
+                button.classList.remove('loading');
+                button.innerHTML = '<i class="bi bi-arrow-right"></i> Suscribirse';
+                input.value = '';
+            }, 3000);
+        });
+    }
+
+    // Parallax effect suave
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.parallax-bg');
+
+        parallaxElements.forEach(element => {
+            const speed = 0.5;
+            element.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    });
+
+    // Intersection Observer para animaciones
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+
+                // Animar contadores
+                if (entry.target.classList.contains('stat-number')) {
+                    animateCounter(entry.target);
+                }
+            }
+        });
+    }, observerOptions);
+
+    // Observar elementos
+    document.querySelectorAll('.service-card, .pricing-card, .testimonial-card, .stat-number').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Función para animar contadores
+    function animateCounter(element) {
+        const target = parseInt(element.textContent.replace(/[^\d]/g, ''));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+
+            let displayValue = Math.floor(current);
+            if (element.textContent.includes('$')) {
+                displayValue = '$' + displayValue.toLocaleString() + 'M';
+            } else if (element.textContent.includes('%')) {
+                displayValue = displayValue + '%';
+            } else if (element.textContent.includes('+')) {
+                displayValue = displayValue + '+';
+            }
+
+            element.textContent = displayValue;
+        }, 16);
+    }
+
+    // Mejorar tooltips si Bootstrap está disponible
+    if (typeof bootstrap !== 'undefined') {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+
+    // Easter egg: Konami code
+    let konamiCode = '';
+    const konami = '38384040373937396665';
+
+    document.addEventListener('keydown', (e) => {
+        konamiCode += e.keyCode;
+        if (konamiCode.length > konami.length) {
+            konamiCode = konamiCode.substr(konamiCode.length - konami.length);
+        }
+        if (konamiCode === konami) {
+            // Activar modo "developer"
+            document.body.style.filter = 'hue-rotate(180deg)';
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+            }, 3000);
+        }
+    });
+
+    // Lazy loading para imágenes
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+
+    document.querySelectorAll('img[data-src]').forEach(img => {
+        imageObserver.observe(img);
+    });
+
+    // Performance: Preload critical resources
+    const criticalResources = [
+        'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap'
+    ];
+
+    criticalResources.forEach(resource => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.href = resource;
+        link.as = 'style';
+        document.head.appendChild(link);
+    });
 });
