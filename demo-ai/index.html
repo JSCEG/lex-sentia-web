@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Centro de Mando IA | Lex Sentia</title>
+
+    <!-- Estilos del Sitio Principal -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+
+    <!-- Estilos Específicos del Demo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ai-demo-body">
+
+    <!-- Navbar del Sitio -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../img/logo.png" alt="Lex Sentia" class="navbar-logo me-3">
+            </a>
+            <div class="navbar-cta d-flex gap-2">
+                <a href="../index.html#demos" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i>Volver a Demos
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor del Centro de Mando -->
+    <main class="container py-4">
+        <div class="page-header text-center mb-5">
+            <h1 class="text-white">Centro de Mando de Compliance IA</h1>
+            <p class="lead text-white-50">Herramientas de monitoreo y análisis automatizado en tiempo real.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Widget: Monitoreo de Listas Negras -->
+            <div class="col-lg-8">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <i class="bi bi-shield-exclamation"></i>
+                        <h5>Monitoreo de Listas Negras (En Vivo)</h5>
+                    </div>
+                    <div class="widget-body">
+                        <div class="blacklist-monitor" id="blacklist-monitor"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget: Gestor de Evidencia Digital -->
+            <div class="col-lg-4">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <i class="bi bi-box-seam"></i>
+                        <h5>Gestor de Evidencia Digital</h5>
+                    </div>
+                    <div class="widget-body">
+                        <ul class="evidence-list" id="evidence-list">
+                            <!-- Evidencias se insertarán aquí -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget: Asistente Virtual LexBotAI -->
+            <div class="col-12">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <i class="bi bi-robot"></i>
+                        <h5>Asistente Virtual LexBotAI</h5>
+                    </div>
+                    <div class="widget-body">
+                        <div class="chatbot-container">
+                            <div class="chat-window" id="chat-window">
+                                <!-- Mensajes del chat se insertarán aquí -->
+                            </div>
+                            <div class="chat-input" id="chat-input">
+                                <!-- Preguntas predefinidas se insertarán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Evidencia -->
+    <div class="modal-backdrop" id="evidence-modal-backdrop" style="display: none;">
+        <div class="modal-content" id="evidence-modal-content">
+            <!-- Contenido del modal se insertará aquí -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
